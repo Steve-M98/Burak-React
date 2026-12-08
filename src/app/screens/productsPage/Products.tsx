@@ -19,6 +19,7 @@ import { ProductCollection } from "../../../lib/enums/product.enum";
 import { serverApi } from "../../../lib/config";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
+import { useGlobals } from "../../hooks/useGlobals";
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -28,12 +29,11 @@ const productsRetriever = createSelector(retrieveProducts, (products) => ({
   products,
 })); // storedan olingan datani oqiydi
 
-interface ProductsProps {
-  onAdd: (item: CartItem) => void;
-}
+interface ProductsProps {}
 
 export default function Products(props: ProductsProps) {
-  const { onAdd } = props;
+  const { basket } = useGlobals();
+  const { onAdd } = basket;
   const { setProducts } = actionDispatch(useDispatch()); // storega yoziladi datalar
   const { products } = useSelector(productsRetriever); // storedan data olib ishlatadi
   const [productSearch, setProductSearch] = useState<ProductInquiry>({

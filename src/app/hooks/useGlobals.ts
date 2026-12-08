@@ -6,6 +6,7 @@ interface GlobalInterface {
   setAuthMember: (member: Member | null) => void;
   orderBuilder: Date;
   setOrderBuilder: (input: Date) => void;
+  basket: any;
 }
 
 export const GlobalContext = createContext<GlobalInterface | undefined>(

@@ -21,7 +21,7 @@ import ProductService from "../../services/ProductService";
 import { Member } from "../../../lib/types/member";
 import MemberService from "../../services/MemberService";
 import { serverApi } from "../../../lib/config";
-import { CartItem } from "../../../lib/types/search";
+import { useGlobals } from "../../hooks/useGlobals";
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -42,12 +42,11 @@ const restaurantRetriever = createSelector(
   }),
 );
 
-interface ChosenProductsProps {
-  onAdd: (item: CartItem) => void;
-}
+interface ChosenProductsProps {}
 
 export default function ChosenProduct(props: ChosenProductsProps) {
-  const { onAdd } = props;
+  const { basket } = useGlobals();
+  const { onAdd } = basket;
   const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch()); // storega yozadi
 
   const { chosenProduct } = useSelector(chosenProductRetriever); // storedan olingan datani oqiydi

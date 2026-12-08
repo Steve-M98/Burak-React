@@ -11,20 +11,11 @@ import { CartItem } from "../../../lib/types/search";
 import { Messages, serverApi } from "../../../lib/config";
 import { useGlobals } from "../../hooks/useGlobals";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
-import { Message } from "@mui/icons-material";
 import OrderService from "../../services/OrderService";
 
-interface BasketProps {
-  cartItems: CartItem[];
-  onAdd: (item: CartItem) => void;
-  onRemove: (item: CartItem) => void;
-  onDelete: (item: CartItem) => void;
-  onDeleteAll: () => void;
-}
-export default function Basket(props: BasketProps) {
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
-
-  const { authMember, setOrderBuilder } = useGlobals();
+export default function Basket() {
+  const { authMember, setOrderBuilder, basket } = useGlobals();
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = basket;
   const history = useHistory();
   const itemPrice: number = cartItems.reduce(
     (a: number, c: CartItem) => a + c.quantity * c.price,

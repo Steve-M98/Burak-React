@@ -44,7 +44,7 @@ const useBasket = () => {
           : item,
       );
       setCartItems(cartUpdate);
-      localStorage.setItem(" cartData", JSON.stringify(cartUpdate));
+      localStorage.setItem("cartData", JSON.stringify(cartUpdate));
     }
   };
 
